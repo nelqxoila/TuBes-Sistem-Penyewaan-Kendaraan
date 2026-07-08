@@ -1,0 +1,8 @@
+# Keamanan: folder ini hanya untuk menyimpan file gambar hasil upload.
+# Cegah file apa pun di folder ini dijalankan sebagai skrip PHP.
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<FilesMatch "\.(php|php3|php4|php5|php7|phtml|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>

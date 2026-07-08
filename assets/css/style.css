@@ -1,0 +1,450 @@
+/* ==========================================================================
+   Sistem Penyewaan Kendaraan — Custom Stylesheet
+   ========================================================================== */
+
+:root {
+  --navy-900: #101b34;
+  --navy-800: #16223f;
+  --navy-700: #1c2c4d;
+  --accent: #2f6f5e;
+  --accent-light: #e8f2ef;
+  --accent-dark: #235749;
+  --text-muted: #6b7280;
+  --border-color: #e7e9ee;
+  --bg-body: #f4f6f9;
+  --danger: #c0392b;
+  --warning: #b8860b;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-body);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #26314a;
+  font-size: 14.5px;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ---------- Layout shell ---------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  color: #cfd6e4;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+  z-index: 1030;
+  transition: transform 0.25s ease;
+}
+
+.app-sidebar .brand {
+  padding: 22px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-sidebar .brand .brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.app-sidebar .brand-text {
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.app-sidebar .brand-text small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+  color: #8b93a7;
+}
+
+.app-sidebar .nav-section-title {
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: #6f7891;
+  padding: 18px 20px 8px;
+}
+
+.app-sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  color: #b6bdcf;
+  font-size: 14px;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+}
+
+.app-sidebar .nav-link i {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+.app-sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.app-sidebar .nav-link.active {
+  background: rgba(47, 111, 94, 0.18);
+  color: #fff;
+  border-left-color: var(--accent);
+}
+
+.app-main {
+  margin-left: 250px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Topbar ---------- */
+.app-topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.app-topbar .page-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a2338;
+  margin: 0;
+}
+
+.app-topbar .user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 30px;
+  background: var(--bg-body);
+}
+
+.app-topbar .user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.app-topbar .user-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #26314a;
+  line-height: 1.1;
+}
+
+.app-topbar .user-role {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.sidebar-toggle-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  color: #26314a;
+}
+
+/* ---------- Content ---------- */
+.app-content {
+  padding: 24px;
+  flex: 1;
+}
+
+.app-footer {
+  padding: 14px 24px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  background: #fff;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(16, 27, 52, 0.04);
+}
+
+.card-header {
+  background: #fff;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #1a2338;
+}
+
+.stat-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  background: #fff;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+}
+
+.stat-card .stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.stat-card .stat-value {
+  font-size: 21px;
+  font-weight: 800;
+  color: #1a2338;
+  line-height: 1.2;
+}
+
+.stat-card .stat-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.bg-tone-1 { background: #2f6f5e; }
+.bg-tone-2 { background: #2f6fa4; }
+.bg-tone-3 { background: #b8860b; }
+.bg-tone-4 { background: #7a5cc0; }
+.bg-tone-5 { background: #c0392b; }
+.bg-tone-6 { background: #1a936f; }
+.bg-tone-7 { background: #566079; }
+
+/* ---------- Tables ---------- */
+.table {
+  font-size: 13.8px;
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background: #f8f9fb;
+  color: #4a5468;
+  font-weight: 700;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.table-thumb {
+  width: 52px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+/* ---------- Badges ---------- */
+.badge-status-tersedia { background: var(--accent-light); color: var(--accent-dark); }
+.badge-status-disewa { background: #fdecea; color: var(--danger); }
+.badge-status-berjalan { background: #fff4dd; color: var(--warning); }
+.badge-status-selesai { background: var(--accent-light); color: var(--accent-dark); }
+
+.badge {
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+/* ---------- Forms ---------- */
+.form-label {
+  font-weight: 600;
+  font-size: 13px;
+  color: #364058;
+}
+
+.form-control, .form-select {
+  font-size: 13.8px;
+  border-color: #d9dde5;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(47, 111, 94, 0.15);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.btn-outline-primary {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-outline-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.foto-preview {
+  width: 100%;
+  max-width: 220px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+/* ---------- Login page ---------- */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top left, #1c2c4d, #101b34 60%);
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 900px;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.login-side {
+  background: linear-gradient(160deg, var(--navy-800), var(--accent-dark));
+  color: #fff;
+  padding: 46px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.login-side .brand-icon-lg {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.login-form-side {
+  padding: 46px 40px;
+}
+
+@media (max-width: 820px) {
+  .login-card {
+    grid-template-columns: 1fr;
+  }
+  .login-side {
+    display: none;
+  }
+}
+
+/* ---------- Responsive sidebar ---------- */
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+  .app-sidebar.show {
+    transform: translateX(0);
+  }
+  .app-main {
+    margin-left: 0;
+  }
+  .sidebar-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1025;
+  }
+  .sidebar-backdrop.show {
+    display: block;
+  }
+}
+
+/* ---------- Print (laporan) ---------- */
+@media print {
+  .app-sidebar, .app-topbar, .app-footer, .no-print {
+    display: none !important;
+  }
+  .app-main {
+    margin-left: 0 !important;
+  }
+  .app-content {
+    padding: 0 !important;
+  }
+}
