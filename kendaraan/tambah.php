@@ -128,18 +128,19 @@ require __DIR__ . '/../includes/navbar.php';
 
         <div class="col-md-6">
           <label class="form-label">Status</label>
-          <select name="status" class="form-select" required>
-            <input
-            type="text"
-            class="form-control"
-            value="Tersedia"
-            readonly>
 
-            <input
-            type="hidden"
-            name="status"
-            value="Tersedia">
-          </select>
+          <!-- Ditampilkan ke user -->
+          <input
+              type="text"
+              class="form-control"
+              value="Tersedia"
+              readonly>
+
+          <!-- Nilai yang dikirim ke database -->
+          <input
+              type="hidden"
+              name="status"
+              value="Tersedia">
         </div>
         <div class="col-md-6">
           <label class="form-label">Foto Kendaraan</label>

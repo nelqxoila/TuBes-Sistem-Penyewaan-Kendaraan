@@ -61,19 +61,6 @@ function currentUser(): array
     ];
 }
 
-/* =========================================================================
- * FITUR "INGAT SAYA" (REMEMBER ME) MENGGUNAKAN COOKIE
- * -------------------------------------------------------------------------
- * Selain Session (untuk status login selama browser terbuka), aplikasi ini
- * juga menggunakan Cookie sungguhan agar user tetap login walau browser
- * ditutup dan dibuka kembali (mirip fitur "Ingat Saya" pada umumnya).
- *
- * Cookie TIDAK menyimpan password, hanya token acak (selector:validator)
- * yang divalidasi terhadap hash tersimpan di kolom remember_token pada
- * tabel users, mengikuti pola "selector-validator" yang umum dipakai
- * untuk keamanan fitur remember-me.
- * ========================================================================= */
-
 const REMEMBER_COOKIE_NAME = 'remember_me';
 const REMEMBER_COOKIE_DAYS = 30;
 
@@ -110,11 +97,6 @@ function clearRememberMeToken(PDO $pdo, ?int $userId): void
     unset($_COOKIE[REMEMBER_COOKIE_NAME]);
 }
 
-/**
- * Jika session sudah tidak ada tapi cookie "Ingat Saya" valid ditemukan,
- * login-kan user secara otomatis. Dipanggil sekali di bawah ini setiap
- * halaman yang meng-include auth.php.
- */
 function tryRememberMeLogin(PDO $pdo): void
 {
     if (!empty($_SESSION['user_id']) || empty($_COOKIE[REMEMBER_COOKIE_NAME])) {
